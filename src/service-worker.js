@@ -1,47 +1,28 @@
 /* eslint-disable no-restricted-globals */
-import { precacheAndRoute } from 'workbox-precaching';
+import { clientsClaim } from "workbox-core";
+import {
+  cleanupOutdatedCaches,
+  createHandlerBoundToURL,
+  precacheAndRoute,
+} from "workbox-precaching";
+import { NavigationRoute, registerRoute } from "workbox-routing";
 
-// Workbox utilisera cette ligne pour injecter le manifest
+self.skipWaiting();
+clientsClaim();
+
+// La liste des fichiers du build est injectée ici par react-scripts.
 precacheAndRoute(self.__WB_MANIFEST);
+cleanupOutdatedCaches();
 
-const CACHE_NAME = "saliou-portfolio-v1";
-const OFFLINE_URLS = ["/", "/index.html", "/manifest.json"];
+// Toutes les pages (/about, /projects…) sont servies par index.html, même hors-ligne.
+// Les URL de fichiers (/cv-saliou.pdf…) passent directement par le réseau.
+registerRoute(
+  new NavigationRoute(createHandlerBoundToURL(`${process.env.PUBLIC_URL}/index.html`), {
+    denylist: [/\/[^/?]+\.[^/]+$/],
+  })
+);
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(OFFLINE_URLS))
-  );
-  self.skipWaiting();
-});
-
+// Supprime le cache manuel des versions précédentes du site.
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-      )
-  );
-  self.clients.claim();
-});
-
-// stale-while-revalidate : sert le cache tout de suite, met à jour en arrière-plan
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
-  );
+  event.waitUntil(caches.delete("saliou-portfolio-v1"));
 });

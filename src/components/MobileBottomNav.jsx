@@ -1,22 +1,25 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { User, Code2, Briefcase, FolderGit2, Mail } from "lucide-react";
 
 const items = [
-  { to: "/about", label: "about", icon: User },
-  { to: "/skills", label: "skills", icon: Code2 },
-  { to: "/experience", label: "experience", icon: Briefcase },
-  { to: "/projects", label: "projects", icon: FolderGit2 },
-  { to: "/contact", label: "contact", icon: Mail },
+  { to: "/about", key: "about", icon: User },
+  { to: "/skills", key: "skills", icon: Code2 },
+  { to: "/experience", key: "experience", icon: Briefcase },
+  { to: "/projects", key: "projects", icon: FolderGit2 },
+  { to: "/contact", key: "contact", icon: Mail },
 ];
 
 const MobileBottomNav = () => {
+  const { t } = useTranslation();
+
   return (
     <nav
       className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-line flex justify-around"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      {items.map(({ to, label, icon: Icon }) => (
+      {items.map(({ to, key, icon: Icon }) => (
         <NavLink
           key={to}
           to={to}
@@ -27,7 +30,7 @@ const MobileBottomNav = () => {
           }
         >
           <Icon size={20} />
-          {label}
+          {t(`nav.${key}`)}
         </NavLink>
       ))}
     </nav>

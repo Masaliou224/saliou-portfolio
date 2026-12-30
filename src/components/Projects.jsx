@@ -1,28 +1,29 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
+    key: "olosuite",
     title: "Olo suite",
-    description: "Une plateforme SaaS d'intélligence augmentée.",
     href: "https://olosuite.com/",
     type: "live",
   },
   {
+    key: "marketplace",
     title: "MarketPlace",
-    description: "An online marketplace for sellers and buyers.",
     href: "https://github.com/Masaliou224/loumo-place",
     type: "code",
   },
   {
+    key: "nmafokhai",
     title: "N'mafôkhai",
-    description: "N'mafôkhai is a website for connecting homeowners and tenants.",
     href: "https://github.com/Masaliou224/N-maf-khai",
     type: "code",
   },
   {
+    key: "audio",
     title: "Audio Player",
-    description: "Audio-Player app developed in React.js and Next.js.",
     href: "https://github.com/Masaliou224/Audio-Player",
     type: "code",
   },
@@ -33,6 +34,7 @@ const screenshotUrl = (url) =>
   `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
 
 const ProjectThumb = ({ project }) => {
+  const { t } = useTranslation();
   const [failed, setFailed] = useState(false);
 
   if (project.type === "live" && !failed) {
@@ -49,7 +51,7 @@ const ProjectThumb = ({ project }) => {
         </div>
         <img
           src={screenshotUrl(project.href)}
-          alt={`Aperçu du site ${project.title}`}
+          alt={t("projects.preview_alt", { title: project.title })}
           loading="lazy"
           onError={() => setFailed(true)}
           className="h-[140px] w-full object-cover object-top bg-surface2"
@@ -61,29 +63,30 @@ const ProjectThumb = ({ project }) => {
   return (
     <div className="h-[140px] flex flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,theme(colors.surface2)_0_10px,theme(colors.surface)_10px_20px)] text-mist-faint">
       <Github size={22} />
-      <span className="font-mono text-[11px]">Code source sur GitHub</span>
+      <span className="font-mono text-[11px]">{t("projects.code_source_label")}</span>
     </div>
   );
 };
- 
+
 const Projects = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="py-16 px-6 md:px-12 lg:px-[72px]">
       <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
-        04 — Réalisations
+        {t("projects.eyebrow")}
       </span>
       <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
-        Mes projets
+        {t("projects.title")}
       </h2>
       <p className="text-mist-dim max-w-2xl text-[15px] mb-9">
-        Quelques projets sur lesquels j'ai travaillé — certains sont en
-        ligne, d'autres consultables sur GitHub.
+        {t("projects.intro")}
       </p>
- 
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {projects.map((project) => (
           <a
-            key={project.title}
+            key={project.key}
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -104,16 +107,18 @@ const Projects = () => {
                 >
                   {project.type === "live" ? (
                     <>
-                      <ExternalLink size={10} /> En ligne
+                      <ExternalLink size={10} /> {t("projects.badge_live")}
                     </>
                   ) : (
                     <>
-                      <Github size={10} /> Code
+                      <Github size={10} /> {t("projects.badge_code")}
                     </>
                   )}
                 </span>
               </div>
-              <p className="text-xs text-mist-dim mb-3">{project.description}</p>
+              <p className="text-xs text-mist-dim mb-3">
+                {t(`projects.items.${project.key}_desc`)}
+              </p>
             </div>
           </a>
         ))}

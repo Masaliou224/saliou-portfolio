@@ -1,0 +1,131 @@
+{
+  "nav": {
+    "about": "about",
+    "skills": "skills",
+    "experience": "experience",
+    "projects": "projects",
+    "contact": "contact"
+  },
+  "sidebar": {
+    "greeting_tag": "<Hi, je suis />",
+    "title_line1": "Saliou",
+    "title_line2": "Développeur Fullstack",
+    "bio": "Développeur Fullstack & Intégrateur IA. J'emprunte le meilleur du Web et de l'Intelligence Artificielle pour concevoir des applications performantes, robustes et orientées utilisateur. Fort d'expériences en entreprise et en freelance, je suis toujours ouvert aux nouveaux défis et au partage de connaissances.",
+    "fullname": "Mamadou Saliou Diallo",
+    "role_location": "Développeur Fullstack — Conakry, Guinée",
+    "certifications_label": "Certifications",
+    "languages_label": "Langues",
+    "cv_button": "↓ Télécharger le CV",
+    "cert_see": "voir ↗",
+    "cert_fcc_rwd": "Free Code Camp — Responsive Web Design",
+    "cert_fcc_js": "Free Code Camp — JS Algorithms",
+    "cert_simplon": "Simplon Guinée — Dév. Web"
+  },
+  "mobile_header": {
+    "role": "Développeur Fullstack",
+    "cv_button": "CV ↓"
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "Anglais",
+    "ar": "Arabe"
+  },
+  "about": {
+    "eyebrow": "01 — À propos",
+    "title": "Get to know me!",
+    "intro": "Développeur Fullstack Focused, je construis et maintiens le Front-end et le Back-end de sites et d'applications web qui contribuent au succès du produit. Je partage aussi ce que j'apprends avec la communauté dev sur <1>LinkedIn</1> et <3>GitHub</3>.",
+    "capabilities": {
+      "web_title": "Développement Web",
+      "web_text": "Front-end et back-end de sites et applications, du concept à la mise en prod.",
+      "uxui_title": "UX / UI Design",
+      "uxui_text": "Interfaces claires, pensées pour l'utilisateur final.",
+      "automation_title": "Automatisation",
+      "automation_text": "Scripts et workflows qui suppriment les tâches répétitives.",
+      "content_title": "Contenu Dev",
+      "content_text": "Partage de connaissances avec la communauté dev sur LinkedIn et GitHub.",
+      "learning_title": "Apprentissage continu",
+      "learning_text": "Veille technologique et curiosité pour les nouvelles technos.",
+      "opportunities_title": "Opportunités",
+      "opportunities_text": "Ouvert aux opportunités où contribuer, apprendre et grandir."
+    }
+  },
+  "skills": {
+    "eyebrow": "02 — Compétences",
+    "title": "Mes compétences",
+    "intro": "Les technologies que j'utilise au quotidien pour construire des produits web robustes.",
+    "tech_stack_label": "Stack technique",
+    "soft_skills_label": "Soft skills",
+    "soft": {
+      "teamwork": "Travail d'équipe",
+      "communication": "Communication",
+      "autonomy": "Autonomie",
+      "problem_solving": "Résolution de problèmes",
+      "rigor": "Rigueur",
+      "adaptability": "Adaptabilité"
+    },
+    "tools_label": "Stack d'outils"
+  },
+  "experience": {
+    "eyebrow": "03 — Parcours",
+    "title": "Expériences professionnelles",
+    "intro": "Un aperçu de mes rôles récents, entre développement, formation et mentorat.",
+    "role_prefix": {
+      "company": "Entreprise",
+      "org": "Organisme"
+    },
+    "items": {
+      "siga_title": "Junior Developer & System Engineer",
+      "siga_text": "Conception et maintenance de la plateforme olosuite.com",
+      "peautau_title": "Mission freelance",
+      "peautau_text": "Conception et maintenance d'une plateforme interne de gestion de la production",
+      "itcs_title": "Software Engineer",
+      "itcs_text": "Conception et maintenance d'applications web internes, automatisation de processus métier et support technique aux équipes",
+      "simplon_title": "Formateur en développement web",
+      "simplon_text": "Formation de nouveaux apprenants aux fondamentaux du développement web et mobile (HTML, CSS, JavaScript, React)",
+      "ansuten_title": "Formateur en développement web",
+      "ansuten_text": "Formation des apprenants aux fondamentaux du développement backend"
+    },
+    "present": "Présent"
+  },
+  "projects": {
+    "eyebrow": "04 — Réalisations",
+    "title": "Mes projets",
+    "intro": "Quelques projets sur lesquels j'ai travaillé — certains sont en ligne, d'autres consultables sur GitHub.",
+    "badge_live": "En ligne",
+    "badge_code": "Code",
+    "code_source_label": "Code source sur GitHub",
+    "items": {
+      "olosuite_desc": "Une plateforme SaaS d'intelligence augmentée.",
+      "marketplace_desc": "Une marketplace en ligne pour vendeurs et acheteurs.",
+      "nmafokhai_desc": "N'mafôkhai est un site qui met en relation propriétaires et locataires.",
+      "audio_desc": "Application de lecteur audio développée en React.js et Next.js."
+    },
+    "preview_alt": "Aperçu du site {{title}}"
+  },
+  "contact": {
+    "eyebrow": "05 — Contact",
+    "title": "Parlons de votre projet",
+    "intro": "Une idée, une mission, une question ? Écrivez-moi.",
+    "form": {
+      "name_label": "Nom complet *",
+      "name_placeholder": "Votre nom complet",
+      "email_label": "Email *",
+      "email_placeholder": "votre@email.com",
+      "message_label": "Message *",
+      "message_placeholder": "Décrivez votre besoin en quelques lignes",
+      "submit_default": "Envoyer le message",
+      "submit_sending": "Envoi en cours…",
+      "submit_sent": "Message envoyé ✓",
+      "submit_error": "Échec — réessayer"
+    }
+  },
+  "footer": {
+    "rights": "Tous droits réservés."
+  },
+  "a11y": {
+    "theme_to_dark": "Passer en thème sombre",
+    "theme_to_light": "Passer en thème clair",
+    "resize_sidebar": "Redimensionner la barre latérale (double-clic pour réinitialiser)",
+    "language": "Langue"
+  }
+}

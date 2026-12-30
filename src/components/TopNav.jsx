@@ -1,15 +1,18 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const tabs = [
-  { to: "/about", label: "about" },
-  { to: "/skills", label: "skills" },
-  { to: "/experience", label: "experience" },
-  { to: "/projects", label: "projects" },
-  { to: "/contact", label: "contact" },
+  { to: "/about", key: "about" },
+  { to: "/skills", key: "skills" },
+  { to: "/experience", key: "experience" },
+  { to: "/projects", key: "projects" },
+  { to: "/contact", key: "contact" },
 ];
 
 const TopNav = () => {
+  const { t } = useTranslation();
+
   return (
     <nav className="hidden lg:flex sticky top-0 z-20 gap-0.5 overflow-x-auto no-scrollbar bg-surface border-b border-line px-2">
       {tabs.map((tab) => (
@@ -29,7 +32,7 @@ const TopNav = () => {
                   isActive ? "bg-accent" : "bg-current opacity-50"
                 }`}
               />
-              {tab.label}
+              {t(`nav.${tab.key}`)}
               {isActive && (
                 <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-accent" />
               )}

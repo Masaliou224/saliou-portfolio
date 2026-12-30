@@ -1,7 +1,9 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -35,7 +37,9 @@ const Footer = () => {
           </a>
         </div>
       </div>
-      <div className="text-center mt-4">© {currentYear} Saliou. Tous droits réservés.</div>
+      <div className="text-center mt-4">
+        © {currentYear} Saliou. {t("footer.rights")}
+      </div>
     </footer>
   );
 };

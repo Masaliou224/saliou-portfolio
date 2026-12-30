@@ -1,10 +1,12 @@
 import React, { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 const MIN_WIDTH = 240;
 const MAX_WIDTH = 480;
 const DEFAULT_WIDTH = 320;
 
 const SidebarResizeHandle = ({ onResize }) => {
+  const { t } = useTranslation();
   const dragging = useRef(false);
   const latest = useRef(DEFAULT_WIDTH);
 
@@ -41,7 +43,7 @@ const SidebarResizeHandle = ({ onResize }) => {
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label="Redimensionner la barre latérale (double-clic pour réinitialiser)"
+      aria-label={t("a11y.resize_sidebar")}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

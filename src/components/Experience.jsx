@@ -1,66 +1,52 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
-// ⚠️ À personnaliser : dates, intitulés et liens réels.
+// année, type de structure et nom propre restent identiques dans les 2 langues
 const experiences = [
-  {
-    year: "2026 — Présent",
-    title: "Junior Developer & System Engineer",
-    role: "Entreprise · SIGA",
-    text: "Conception et maintenance de la plateforme olosuite.com",
-  },
-  {
-    year: "2026",
-    title: "Mission freelance",
-    role: "Entreprise · Peautau Béton Sénégal",
-    text: "Conception et maintenance d'une plateforme interne de gestion de la production",
-  },
-  {
-    year: "2025 — 2026",
-    title: "Software Engineer",
-    role: "Entreprise · ITCS Group",
-    text: "Conception et maintenance d'applications web internes, automatisation de processus métier et support technique aux équipes",
-  },
-  {
-    year: "2025",
-    title: "Formateur en développement web",
-    role: "Entreprise · Simplon Guinée",
-    text: "Formation de nouveaux apprenants aux fondamentaux du développement web et mobile (HTML, CSS, JavaScript, React)",
-  },
-  {
-    year: "2025",
-    title: "Formateur en développement web",
-    role: "Organisme · ANSUTEN",
-    text: "Formation des apprenants aux fondamentaux du développement backend",
-  },
+  { key: "siga", year: "2026", ongoing: true, roleType: "company", company: "SIGA" },
+  { key: "peautau", year: "2026", roleType: "company", company: "Peautau Béton Sénégal" },
+  { key: "itcs", year: "2025 — 2026", roleType: "company", company: "ITCS Group" },
+  { key: "simplon", year: "2025", roleType: "company", company: "Simplon Guinée" },
+  { key: "ansuten", year: "2025", roleType: "org", company: "ANSUTEN" },
 ];
 
 const Experience = () => {
+  const { t } = useTranslation();
+
   return (
     <section id="experience" className="py-16 px-6 md:px-12 lg:px-[72px] border-b border-line-soft scroll-mt-[52px]">
       <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
-        03 — Parcours
+        {t("experience.eyebrow")}
       </span>
       <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
-        Expériences professionnelles
+        {t("experience.title")}
       </h2>
       <p className="text-mist-dim max-w-2xl text-[15px] mb-9">
-        Un aperçu de mes rôles récents, entre développement, formation et
-        mentorat.
+        {t("experience.intro")}
       </p>
 
       <div className="flex flex-col">
         {experiences.map((exp, i) => (
           <div
-            key={exp.title}
+            key={exp.key}
             className={`grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-5 py-6 ${
               i !== 0 ? "border-t border-line-soft" : ""
             }`}
           >
-            <div className="font-mono text-[13px] text-accent pt-0.5">{exp.year}</div>
+            <div className="font-mono text-[13px] text-accent pt-0.5">
+              {exp.year}
+              {exp.ongoing && ` — ${t("experience.present")}`}
+            </div>
             <div>
-              <h3 className="font-display text-[17px] font-semibold mb-1">{exp.title}</h3>
-              <div className="font-mono text-xs text-mist-faint mb-2.5">{exp.role}</div>
-              <p className="text-sm text-mist-dim max-w-xl">{exp.text}</p>
+              <h3 className="font-display text-[17px] font-semibold mb-1">
+                {t(`experience.items.${exp.key}_title`)}
+              </h3>
+              <div className="font-mono text-xs text-mist-faint mb-2.5">
+                {t(`experience.role_prefix.${exp.roleType}`)} · {exp.company}
+              </div>
+              <p className="text-sm text-mist-dim max-w-xl">
+                {t(`experience.items.${exp.key}_text`)}
+              </p>
             </div>
           </div>
         ))}

@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { send } from "emailjs-com";
+import { useTranslation } from "react-i18next";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 const Contact = () => {
+  const { t } = useTranslation();
   const [toSend, setToSend] = useState({
     from_name: "",
     to_name: "",
@@ -29,13 +31,13 @@ const Contact = () => {
   return (
     <section id="contact" className="py-16 px-6 md:px-12 lg:px-[72px] scroll-mt-[52px]">
       <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
-        05 — Contact
+        {t("contact.eyebrow")}
       </span>
       <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
-        Parlons de votre projet
+        {t("contact.title")}
       </h2>
       <p className="text-mist-dim max-w-2xl text-[15px] mb-10">
-        Une idée, une mission, une question ? Écrivez-moi.
+        {t("contact.intro")}
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-10">
@@ -76,12 +78,12 @@ const Contact = () => {
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <div>
             <label className="font-mono text-[11px] text-mist-faint block mb-1.5">
-              Nom complet *
+              {t("contact.form.name_label")}
             </label>
             <input
               type="text"
               name="from_name"
-              placeholder="Votre nom complet"
+              placeholder={t("contact.form.name_placeholder")}
               value={toSend.from_name}
               onChange={handleChange}
               required
@@ -90,12 +92,12 @@ const Contact = () => {
           </div>
           <div>
             <label className="font-mono text-[11px] text-mist-faint block mb-1.5">
-              Email *
+              {t("contact.form.email_label")}
             </label>
             <input
               type="email"
               name="reply_to"
-              placeholder="votre@email.com"
+              placeholder={t("contact.form.email_placeholder")}
               value={toSend.reply_to}
               onChange={handleChange}
               required
@@ -104,11 +106,11 @@ const Contact = () => {
           </div>
           <div>
             <label className="font-mono text-[11px] text-mist-faint block mb-1.5">
-              Message *
+              {t("contact.form.message_label")}
             </label>
             <textarea
               name="message"
-              placeholder="Décrivez votre besoin en quelques lignes"
+              placeholder={t("contact.form.message_placeholder")}
               rows="5"
               value={toSend.message}
               onChange={handleChange}
@@ -121,10 +123,10 @@ const Contact = () => {
             disabled={status === "sending"}
             className="self-start bg-accent text-ink font-semibold text-sm rounded-card py-3 px-5 hover:bg-emerald-400 transition-colors disabled:opacity-60"
           >
-            {status === "sending" && "Envoi en cours…"}
-            {status === "sent" && "Message envoyé ✓"}
-            {status === "error" && "Échec — réessayer"}
-            {!status && "Envoyer le message"}
+            {status === "sending" && t("contact.form.submit_sending")}
+            {status === "sent" && t("contact.form.submit_sent")}
+            {status === "error" && t("contact.form.submit_error")}
+            {!status && t("contact.form.submit_default")}
           </button>
         </form>
       </div>

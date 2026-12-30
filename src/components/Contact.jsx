@@ -49,7 +49,7 @@ const Contact = () => {
             <span className="w-9 h-9 rounded-lg bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
               <Mail size={16} />
             </span>
-            <span className="text-sm">mamadousaliou.diallo.963434@gmail.com</span>
+            <span className="text-sm min-w-0 break-all">mamadousaliou.diallo.963434@gmail.com</span>
           </a>
           <a
             href="https://www.linkedin.com/in/masaliou224/"

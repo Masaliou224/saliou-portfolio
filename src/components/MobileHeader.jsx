@@ -7,7 +7,7 @@ const MobileHeader = () => {
   const { t } = useTranslation();
 
   return (
-    <header className="lg:hidden flex items-center justify-between gap-3 bg-surface border-b border-line px-5 py-3.5 sticky top-0 z-20">
+    <header className="lg:hidden flex items-center justify-between gap-2 bg-surface border-b border-line px-4 sm:px-5 py-3.5 sticky top-0 z-20">
       <div className="flex items-center gap-3">
         <div className="w-9 h-9 rounded-full flex items-center justify-center font-display font-bold text-ink text-sm bg-gradient-to-br from-accent to-emerald-800 flex-shrink-0">
           MS
@@ -19,7 +19,7 @@ const MobileHeader = () => {
           </div>
         </div>
       </div>
-      <div className="flex items-center gap-2.5 flex-shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
         <LanguageSwitcher />
         <ThemeToggle />
         <a

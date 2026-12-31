@@ -19,9 +19,9 @@ const Sidebar = () => {
   const { t } = useTranslation();
 
   return (
-    <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-surface border-r border-line px-7 py-8 flex-col gap-6">
+    <aside className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-surface border-r border-line p-sidebar flex-col gap-sidebar-block">
       {/* Identité */}
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3">
         <div className="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-display font-bold text-ink text-xl bg-gradient-to-br from-accent to-emerald-800">
           <img
             src="/Himself.jpg"
@@ -41,7 +41,7 @@ const Sidebar = () => {
             <br />
             {t("sidebar.title_line2")}
           </h1>
-          <div className="mt-3 flex">
+          <div className="mt-2 flex">
             <LanguageSwitcher />
           </div>
         </div>
@@ -57,12 +57,12 @@ const Sidebar = () => {
       </div>
 
       {/* Certifications */}
-      <div className="border-t border-line-soft pt-4">
-        <div className="font-mono text-[10.5px] uppercase tracking-wider text-mist-faint mb-3 flex items-center gap-2">
+      <div className="border-t border-line-soft pt-sidebar-block">
+        <div className="font-mono text-[10.5px] uppercase tracking-wider text-mist-faint mb-item flex items-center gap-2">
           {t("sidebar.certifications_label")}
           <span className="flex-1 h-px bg-line" />
         </div>
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-list">
           {CERTS.map((cert) => (
             <div key={cert.key} className="flex items-center gap-2.5 text-xs">
               <div className="w-[22px] h-[22px] rounded-md bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
@@ -83,12 +83,12 @@ const Sidebar = () => {
       </div>
 
       {/* Langues */}
-      <div className="border-t border-line-soft pt-4">
-        <div className="font-mono text-[10.5px] uppercase tracking-wider text-mist-faint mb-3 flex items-center gap-2">
+      <div className="border-t border-line-soft pt-sidebar-block">
+        <div className="font-mono text-[10.5px] uppercase tracking-wider text-mist-faint mb-item flex items-center gap-2">
           {t("sidebar.languages_label")}
           <span className="flex-1 h-px bg-line" />
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-list">
           {LANG_LEVELS.map((lang) => (
             <div key={lang.key} className="flex items-center justify-between text-xs">
               <span>{t(`languages.${lang.key}`)}</span>
@@ -106,7 +106,7 @@ const Sidebar = () => {
       <a
         href="/cv-saliou.pdf"
         download
-        className="mt-auto inline-flex items-center justify-center gap-2 bg-accent text-ink font-semibold text-sm rounded-card py-3 px-4 hover:bg-emerald-400 transition-colors"
+        className="mt-auto inline-flex items-center justify-center gap-2 bg-accent text-ink font-semibold text-sm rounded-card py-2.5 px-4 hover:bg-emerald-400 transition-colors"
       >
         {t("sidebar.cv_button")}
       </a>

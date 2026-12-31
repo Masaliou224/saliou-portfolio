@@ -23,7 +23,11 @@ const Sidebar = () => {
       {/* Identité */}
       <div className="flex items-start gap-4">
         <div className="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-display font-bold text-ink text-xl bg-gradient-to-br from-accent to-emerald-800">
-          MS
+          <img
+            src="/Himself.jpg"
+            alt="Saliou Profile"
+            className="w-full h-full object-cover rounded-full"
+          />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">

@@ -2,8 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 const techSkills = [
-  "JavaScript", "Typescript", "PHP", "React.js", "Vite.js", "Angular",
-  "Next.js", "Node.js", "Laravel", "Tailwindcss", "Github", "Supabase", "Docker","WordPress", "Vercel"
+  "JavaScript", "Typescript", "PHP", "React.js", "Vite.js", "Angular", "Kotlin", "Next.js", "Node.js", "Laravel", "Tailwindcss", "Github", "Supabase", "Docker","WordPress", "Vercel", "Cloudflare", "MySQL", "PostgreSQL",
 ];
 
 const softSkillKeys = [
@@ -12,7 +11,7 @@ const softSkillKeys = [
 ];
 
 const toolSkills = [
-  "VSCode", "Visual Studio", "Notion", "n8n", "Claude Code", "Postman", "Jira", "Microsoft 360", "Figma", "Canva", "Github Desktop",
+  "VSCode", "Visual Studio", "Notion", "n8n", "Claude Code", "Postman", "Jira", "Microsoft 360", "Figma", "Canva", "Github Desktop", "Android Studio",
 ];
 
 const Skills = () => {

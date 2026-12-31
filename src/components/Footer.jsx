@@ -30,7 +30,7 @@ const Footer = () => {
             <Github size={18} />
           </a>
           <a
-            href="mailto:mamadousaliou.diallo.963434@gmail.com"
+            href="mailto:bi.massaliou@gmail.com"
             className="hover:text-accent transition-colors"
           >
             <Mail size={18} />

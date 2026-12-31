@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigationType, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { experiences, experiencePath } from "../data/experiences";
 import useLocalized from "../hooks/useLocalized";
-import useScrollTopOnLink from "../hooks/useScrollTopOnLink";
 
 const FOCUS_RING =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
@@ -94,6 +93,7 @@ const NeighborLink = ({ experience, direction }) => {
 const Detail = ({ index }) => {
   const { t } = useTranslation();
   const localized = useLocalized();
+  const navigationType = useNavigationType();
   const headingRef = useRef(null);
 
   const exp = experiences[index];
@@ -103,7 +103,10 @@ const Detail = ({ index }) => {
 
   const title = localized(exp.title);
 
-  useScrollTopOnLink(headingRef);
+  // Arrivée par un lien : le lecteur d'écran repart du titre de la page.
+  useEffect(() => {
+    if (navigationType !== "POP") headingRef.current.focus({ preventScroll: true });
+  }, [navigationType]);
 
   useEffect(() => {
     const siteTitle = document.title;

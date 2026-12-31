@@ -20,6 +20,7 @@ beforeAll(() => {
 });
 
 beforeEach(async () => {
+  window.scrollTo = jest.fn(); // absent de jsdom
   window.history.pushState({}, "", "/skills");
   await i18n.changeLanguage("fr");
 });
@@ -80,7 +81,6 @@ test("chaque contenu d'expérience est rempli en fr et en en", () => {
 });
 
 test("une expérience ouvre son détail, puis la suivante, puis la liste", () => {
-  window.scrollTo = jest.fn();
   window.history.pushState({}, "", "/experience");
   render(<App />);
 

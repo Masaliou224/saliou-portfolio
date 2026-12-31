@@ -6,8 +6,11 @@ import TopNav from "../components/TopNav";
 import MobileBottomNav from "../components/MobileBottomNav";
 import Footer from "../components/Footer";
 import SidebarResizeHandle, { DEFAULT_WIDTH } from "../components/SidebarResizeHandle";
+import useScrollPosition from "../hooks/useScrollPosition";
 
 const MainLayout = () => {
+  useScrollPosition();
+
   const [sidebarWidth, setSidebarWidth] = useState(() => {
     const saved = Number(localStorage.getItem("sidebarWidth"));
     return saved >= 240 && saved <= 480 ? saved : DEFAULT_WIDTH;

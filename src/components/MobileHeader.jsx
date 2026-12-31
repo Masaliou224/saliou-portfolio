@@ -25,7 +25,7 @@ const MobileHeader = () => {
         <a
           href="/cv-saliou.pdf"
           download
-          className="font-mono text-[11px] bg-accent text-ink font-semibold rounded-full px-3.5 py-1.5"
+          className="touch-target font-mono text-[11px] bg-accent text-ink font-semibold rounded-full px-3.5 py-1.5"
         >
           {t("mobile_header.cv_button")}
         </a>

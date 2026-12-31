@@ -21,7 +21,7 @@ const LanguageSwitcher = () => {
           key={lang.code}
           onClick={() => i18n.changeLanguage(lang.code)}
           aria-pressed={current === lang.code}
-          className={`font-mono text-[10px] px-2.5 py-1 rounded-full transition-colors ${
+          className={`touch-target font-mono text-[10px] px-2.5 py-1 rounded-full transition-colors ${
             current === lang.code
               ? "bg-accent text-ink"
               : "text-mist-faint hover:text-mist"

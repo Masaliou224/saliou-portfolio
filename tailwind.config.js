@@ -23,6 +23,20 @@ module.exports = {
         body: ["Inter", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
+      // Valeurs définies dans src/index.css (--space-*)
+      spacing: {
+        "page-x": "var(--space-page-x)",
+        "page-top": "var(--space-page-top)",
+        "page-bottom": "var(--space-page-bottom)",
+        section: "var(--space-section)",
+        block: "var(--space-block)",
+        card: "var(--space-card)",
+        grid: "var(--space-grid)",
+        item: "var(--space-item)",
+        list: "var(--space-list)",
+        sidebar: "var(--space-sidebar)",
+        "sidebar-block": "var(--space-sidebar-block)",
+      },
       borderRadius: {
         card: "10px",
       },

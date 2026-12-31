@@ -29,22 +29,22 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 px-6 md:px-12 lg:px-[72px] scroll-mt-[52px]">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
+    <section id="contact" className="pt-page-top pb-page-bottom px-page-x scroll-mt-[52px]">
+      <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-item block">
         {t("contact.eyebrow")}
       </span>
-      <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
+      <h2 className="font-display text-2xl md:text-3xl font-semibold mb-item">
         {t("contact.title")}
       </h2>
-      <p className="text-mist-dim max-w-2xl text-[15px] mb-10">
+      <p className="text-mist-dim max-w-2xl text-[15px] mb-section">
         {t("contact.intro")}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-10">
-        <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-section">
+        <div className="flex flex-col gap-list">
           <a
             href="mailto:bi.massaliou@gmail.com"
-            className="flex items-center gap-3.5 hover:text-accent transition-colors"
+            className="flex items-center gap-3.5 min-h-[44px] lg:min-h-0 hover:text-accent transition-colors"
           >
             <span className="w-9 h-9 rounded-lg bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
               <Mail size={16} />
@@ -55,7 +55,7 @@ const Contact = () => {
             href="https://www.linkedin.com/in/masaliou224/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3.5 hover:text-accent transition-colors"
+            className="flex items-center gap-3.5 min-h-[44px] lg:min-h-0 hover:text-accent transition-colors"
           >
             <span className="w-9 h-9 rounded-lg bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
               <Linkedin size={16} />
@@ -66,7 +66,7 @@ const Contact = () => {
             href="https://github.com/Masaliou224"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3.5 hover:text-accent transition-colors"
+            className="flex items-center gap-3.5 min-h-[44px] lg:min-h-0 hover:text-accent transition-colors"
           >
             <span className="w-9 h-9 rounded-lg bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
               <Github size={16} />
@@ -75,7 +75,7 @@ const Contact = () => {
           </a>
         </div>
 
-        <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        <form onSubmit={onSubmit} className="flex flex-col gap-grid">
           <div>
             <label className="font-mono text-[11px] text-mist-faint block mb-1.5">
               {t("contact.form.name_label")}
@@ -87,7 +87,7 @@ const Contact = () => {
               value={toSend.from_name}
               onChange={handleChange}
               required
-              className="w-full bg-surface border border-line rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full bg-surface border border-line rounded-lg min-h-[44px] lg:min-h-0 py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <div>
@@ -101,7 +101,7 @@ const Contact = () => {
               value={toSend.reply_to}
               onChange={handleChange}
               required
-              className="w-full bg-surface border border-line rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full bg-surface border border-line rounded-lg min-h-[44px] lg:min-h-0 py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <div>
@@ -115,7 +115,7 @@ const Contact = () => {
               value={toSend.message}
               onChange={handleChange}
               required
-              className="w-full bg-surface border border-line rounded-lg py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-y"
+              className="w-full bg-surface border border-line rounded-lg min-h-[44px] lg:min-h-0 py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent resize-y"
             />
           </div>
           <button

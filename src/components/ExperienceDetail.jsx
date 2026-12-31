@@ -13,8 +13,8 @@ const screenshotUrl = (url) =>
   `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
 
 const Block = ({ title, children }) => (
-  <section className="border-t border-line-soft py-7">
-    <h3 className="font-display text-[17px] font-semibold mb-3">{title}</h3>
+  <section className="border-t border-line-soft py-block">
+    <h3 className="font-display text-[17px] font-semibold mb-item">{title}</h3>
     {children}
   </section>
 );
@@ -24,7 +24,7 @@ const Paragraph = ({ children }) => (
 );
 
 const List = ({ items }) => (
-  <ul className="flex flex-col gap-2.5 max-w-2xl">
+  <ul className="flex flex-col gap-list max-w-2xl">
     {items.map((item) => (
       <li key={item} className="flex gap-3 text-sm text-mist-dim">
         <span aria-hidden="true" className="text-accent">▸</span>
@@ -55,7 +55,7 @@ const WebsitePreview = ({ url }) => {
           className="h-[200px] w-full object-cover object-top bg-surface2 border-b border-line"
         />
       )}
-      <span className="flex items-center justify-between gap-3 px-4 py-3">
+      <span className="flex items-center justify-between gap-3 px-card py-3">
         <span className="font-mono text-xs text-mist-faint truncate">{site}</span>
         <span className="flex items-center gap-1.5 text-xs text-accent flex-shrink-0">
           {t("experience.detail.visit")} <ExternalLink size={12} aria-hidden="true" />
@@ -74,7 +74,7 @@ const NeighborLink = ({ experience, direction }) => {
   return (
     <Link
       to={experiencePath(experience)}
-      className={`flex items-center gap-3 bg-surface border border-line rounded-card p-4 hover:border-accent transition-colors ${FOCUS_RING} ${
+      className={`flex items-center gap-3 bg-surface border border-line rounded-card p-card hover:border-accent transition-colors ${FOCUS_RING} ${
         isNext ? "flex-row-reverse text-right sm:col-start-2" : ""
       }`}
     >
@@ -132,23 +132,23 @@ const Detail = ({ index }) => {
   const learnings = localized(exp.learnings) || [];
 
   return (
-    <article className="py-16 px-6 md:px-12 lg:px-[72px]">
+    <article className="pt-page-top pb-page-bottom px-page-x">
       <Link
         to="/experience"
-        className={`inline-flex items-center gap-2 py-2 mb-6 rounded font-mono text-xs text-mist-dim hover:text-accent transition-colors ${FOCUS_RING}`}
+        className={`inline-flex items-center gap-2 min-h-[44px] lg:min-h-0 -mt-3 lg:mt-0 mb-1 lg:mb-item rounded font-mono text-xs text-mist-dim hover:text-accent transition-colors ${FOCUS_RING}`}
       >
         <ArrowLeft size={14} aria-hidden="true" /> {label("back")}
       </Link>
 
-      <header className="pb-8">
+      <header className="pb-block">
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-2xl md:text-3xl font-semibold mb-6 focus:outline-none"
+          className="font-display text-2xl md:text-3xl font-semibold mb-item focus:outline-none"
         >
           {title}
         </h2>
-        <dl className="grid grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-4 bg-surface border border-line rounded-card p-5">
+        <dl className="grid grid-cols-2 xl:grid-cols-4 gap-x-card gap-y-item bg-surface border border-line rounded-card p-card">
           {facts.map(([key, value]) => (
             <div key={key}>
               <dt className="font-mono text-[11px] uppercase tracking-wide text-mist-faint mb-1">
@@ -174,7 +174,7 @@ const Detail = ({ index }) => {
 
       {(challenge || solution) && (
         <Block title={label("challenge_solution")}>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-item">
             {[["challenge", challenge], ["solution", solution]]
               .filter(([, value]) => value)
               .map(([key, value]) => (
@@ -201,7 +201,7 @@ const Detail = ({ index }) => {
 
       {exp.technologies.length > 0 && (
         <Block title={label("technologies")}>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-list">
             {exp.technologies.map((tech) => (
               <li
                 key={tech}
@@ -216,7 +216,7 @@ const Detail = ({ index }) => {
 
       {(exp.website || exp.screenshots.length > 0) && (
         <Block title={label("preview")}>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-item">
             {exp.website && <WebsitePreview url={exp.website} />}
             {exp.screenshots.map((shot) => (
               <img
@@ -239,7 +239,7 @@ const Detail = ({ index }) => {
 
       <nav
         aria-label={label("nav_label")}
-        className="border-t border-line-soft pt-7 grid grid-cols-1 sm:grid-cols-2 gap-4"
+        className="border-t border-line-soft pt-block grid grid-cols-1 sm:grid-cols-2 gap-grid"
       >
         {previous && <NeighborLink experience={previous} direction="previous" />}
         {next && <NeighborLink experience={next} direction="next" />}

@@ -17,7 +17,7 @@ const ThemeToggle = () => {
     <button
       onClick={() => setIsLight((v) => !v)}
       aria-label={t(isLight ? "a11y.theme_to_dark" : "a11y.theme_to_light")}
-      className="w-9 h-9 rounded-full flex items-center justify-center bg-surface2 border border-line text-mist-dim hover:text-accent hover:border-accent transition-colors flex-shrink-0"
+      className="touch-target w-9 h-9 rounded-full flex items-center justify-center bg-surface2 border border-line text-mist-dim hover:text-accent hover:border-accent transition-colors flex-shrink-0"
     >
       {isLight ? <Moon size={16} /> : <Sun size={16} />}
     </button>

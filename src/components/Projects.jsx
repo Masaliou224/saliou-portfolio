@@ -72,18 +72,18 @@ const Projects = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="py-16 px-6 md:px-12 lg:px-[72px]">
-      <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
+    <section className="pt-page-top pb-page-bottom px-page-x">
+      <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-item block">
         {t("projects.eyebrow")}
       </span>
-      <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
+      <h2 className="font-display text-2xl md:text-3xl font-semibold mb-item">
         {t("projects.title")}
       </h2>
-      <p className="text-mist-dim max-w-2xl text-[15px] mb-9">
+      <p className="text-mist-dim max-w-2xl text-[15px] mb-section">
         {t("projects.intro")}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {projects.map((project) => (
           <a
             key={project.key}
@@ -93,7 +93,7 @@ const Projects = () => {
             className="block bg-surface border border-line rounded-card overflow-hidden hover:-translate-y-1 hover:border-accent transition-all"
           >
             <ProjectThumb project={project} />
-            <div className="p-4">
+            <div className="p-card">
               <div className="flex items-start justify-between gap-2 mb-1.5">
                 <h3 className="font-display text-[14.5px] font-semibold">
                   {project.title}
@@ -116,7 +116,7 @@ const Projects = () => {
                   )}
                 </span>
               </div>
-              <p className="text-xs text-mist-dim mb-3">
+              <p className="text-xs text-mist-dim">
                 {t(`projects.items.${project.key}_desc`)}
               </p>
             </div>

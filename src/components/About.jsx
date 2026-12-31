@@ -27,20 +27,20 @@ const About = () => {
   const { t } = useTranslation();
 
   return (
-    <section className="py-16 px-6 md:px-12 lg:px-[72px]">
+    <section className="pt-page-top pb-page-bottom px-page-x">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5 }}
       >
-        <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3.5 block">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-item block">
           {t("about.eyebrow")}
         </span>
-        <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3.5">
+        <h2 className="font-display text-2xl md:text-3xl font-semibold mb-item">
           {t("about.title")}
         </h2>
-        <p className="text-mist-dim max-w-2xl text-[15px] mb-10">
+        <p className="text-mist-dim max-w-2xl text-[15px] mb-section">
           <Trans
             i18nKey="about.intro"
             components={{
@@ -51,7 +51,7 @@ const About = () => {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-grid">
         {CAPABILITY_KEYS.map((cap, i) => (
           <motion.div
             key={cap.key}
@@ -59,9 +59,9 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.4, delay: i * 0.05 }}
-            className="bg-surface border border-line rounded-card p-5 hover:border-accent hover:-translate-y-0.5 transition-all"
+            className="bg-surface border border-line rounded-card p-card hover:border-accent hover:-translate-y-0.5 transition-all"
           >
-            <div className="w-8.5 h-[34px] rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-3.5">
+            <div className="w-8.5 h-[34px] rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-item">
               {cap.icon}
             </div>
             <h3 className="font-display text-[15px] font-semibold mb-1.5">

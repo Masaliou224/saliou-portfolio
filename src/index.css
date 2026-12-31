@@ -34,6 +34,45 @@
   --color-accent3: 59 102 209;     /* #3b66d1 */
 }
 
+/* Espacements du site : tout se règle ici.
+   Chaque variable est aussi une valeur Tailwind (voir tailwind.config.js) :
+   --space-card donne p-card, gap-card, mb-card, etc. */
+:root {
+  --space-page-x: 24px;      /* marges latérales du contenu et du footer */
+  --space-page-top: 48px;    /* haut de page */
+  --space-page-bottom: 60px; /* bas de page : place du bouton « remonter en haut » */
+  --space-section: 28px;     /* entre l'introduction et le contenu, entre deux colonnes */
+  --space-block: 20px;       /* blocs d'une page de détail, de part et d'autre des séparateurs */
+  --space-card: 16px;        /* intérieur des cartes */
+  --space-grid: 12px;        /* entre les cartes */
+  --space-item: 12px;        /* entre un titre et ce qui le suit */
+  --space-list: 8px;         /* entre les éléments d'une liste */
+  --space-sidebar: 20px;     /* bords de la sidebar */
+  --space-sidebar-block: 14px; /* blocs de la sidebar */
+}
+
+/* tablette */
+@media (min-width: 768px) {
+  :root {
+    --space-page-x: 36px;
+  }
+}
+
+/* ordinateur : même seuil que les classes lg: */
+@media (min-width: 1024px) {
+  :root {
+    --space-page-x: 48px;
+    --space-page-top: 40px;
+    --space-page-bottom: 40px;
+    --space-section: 24px;
+    --space-block: 16px;
+    --space-card: 14px;
+    --space-grid: 10px;
+    --space-item: 9px;
+    --space-list: 6px;
+  }
+}
+
 /* hauteur de la barre de navigation mobile, encoche comprise */
 :root {
   --bottom-nav-h: calc(60px + env(safe-area-inset-bottom, 0px));

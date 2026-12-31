@@ -7,8 +7,8 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full py-6 px-6 md:px-12 lg:px-[72px] border-t border-line-soft font-mono text-xs text-mist-faint">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+    <footer className="w-full py-block px-page-x border-t border-line-soft font-mono text-xs text-mist-faint">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-item">
         <div className="text-mist font-body text-sm font-medium">
           Mamadou Saliou Diallo
         </div>
@@ -37,7 +37,7 @@ const Footer = () => {
           </a>
         </div>
       </div>
-      <div className="text-center mt-4">
+      <div className="text-center mt-item">
         © {currentYear} Saliou. {t("footer.rights")}
       </div>
     </footer>

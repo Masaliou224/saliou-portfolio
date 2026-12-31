@@ -20,11 +20,11 @@ const MainLayout = () => {
     >
       <Sidebar />
       <SidebarResizeHandle onResize={setSidebarWidth} />
-      <div className="min-w-0 flex flex-col min-h-screen">
+      {/* le padding, après le footer, laisse la place à la barre fixe sur mobile */}
+      <div className="min-w-0 flex flex-col min-h-screen pb-[var(--bottom-nav-h)] lg:pb-0">
         <MobileHeader />
         <TopNav />
-        {/* pb-24 laisse la place pour la bottom bar fixe sur mobile */}
-        <main className="flex-1 pb-24 lg:pb-0">
+        <main className="flex-1">
           <Outlet />
         </main>
         <Footer />

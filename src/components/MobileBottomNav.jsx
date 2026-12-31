@@ -16,8 +16,8 @@ const MobileBottomNav = () => {
 
   return (
     <nav
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface border-t border-line flex justify-around"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-30 h-[var(--bottom-nav-h)] bg-surface border-t border-line flex justify-around"
+      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
       {items.map(({ to, key, icon: Icon }) => (
         <NavLink

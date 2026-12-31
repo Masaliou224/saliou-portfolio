@@ -18,7 +18,7 @@ const Skills = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="skills" className="pt-page-top pb-page-bottom px-page-x border-b border-line-soft scroll-mt-[52px]">
+    <section id="skills" className="pt-page-top pb-page-bottom px-page-x scroll-mt-[52px]">
       <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-item block">
         {t("skills.eyebrow")}
       </span>

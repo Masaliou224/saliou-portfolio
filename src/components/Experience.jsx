@@ -10,7 +10,7 @@ const Experience = () => {
   const localized = useLocalized();
 
   return (
-    <section id="experience" className="pt-page-top pb-page-bottom px-page-x border-b border-line-soft scroll-mt-[52px]">
+    <section id="experience" className="pt-page-top pb-page-bottom px-page-x scroll-mt-[52px]">
       <span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-item block">
         {t("experience.eyebrow")}
       </span>

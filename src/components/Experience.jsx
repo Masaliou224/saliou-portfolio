@@ -1,17 +1,15 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
-// année, type de structure et nom propre restent identiques dans les 2 langues
-const experiences = [
-  { key: "siga", year: "2026", ongoing: true, roleType: "company", company: "SIGA" },
-  { key: "peautau", year: "2026", roleType: "company", company: "Peautau Béton Sénégal" },
-  { key: "itcs", year: "2025 — 2026", roleType: "company", company: "ITCS Group" },
-  { key: "simplon", year: "2025", roleType: "company", company: "Simplon Guinée" },
-  { key: "ansuten", year: "2025", roleType: "org", company: "ANSUTEN" },
-];
+import { ArrowRight } from "lucide-react";
+import { experiences, experiencePath } from "../data/experiences";
+import useLocalized from "../hooks/useLocalized";
+import useScrollTopOnLink from "../hooks/useScrollTopOnLink";
 
 const Experience = () => {
   const { t } = useTranslation();
+  const localized = useLocalized();
+  useScrollTopOnLink();
 
   return (
     <section id="experience" className="py-16 px-6 md:px-12 lg:px-[72px] border-b border-line-soft scroll-mt-[52px]">
@@ -25,32 +23,37 @@ const Experience = () => {
         {t("experience.intro")}
       </p>
 
-      <div className="flex flex-col">
-        {experiences.map((exp, i) => (
-          <div
-            key={exp.key}
-            className={`grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-5 py-6 ${
-              i !== 0 ? "border-t border-line-soft" : ""
-            }`}
-          >
-            <div className="font-mono text-[13px] text-accent pt-0.5">
-              {exp.year}
-              {exp.ongoing && ` — ${t("experience.present")}`}
-            </div>
-            <div>
-              <h3 className="font-display text-[17px] font-semibold mb-1">
-                {t(`experience.items.${exp.key}_title`)}
-              </h3>
-              <div className="font-mono text-xs text-mist-faint mb-2.5">
-                {t(`experience.role_prefix.${exp.roleType}`)} · {exp.company}
+      <ul className="flex flex-col gap-3.5">
+        {experiences.map((exp) => (
+          <li key={exp.slug}>
+            <Link
+              to={experiencePath(exp)}
+              className="group grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-x-5 gap-y-2 bg-surface border border-line rounded-card p-5 hover:border-accent hover:-translate-y-0.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <div className="font-mono text-[13px] text-accent pt-0.5">
+                {localized(exp.period)}
               </div>
-              <p className="text-sm text-mist-dim max-w-xl">
-                {t(`experience.items.${exp.key}_text`)}
-              </p>
-            </div>
-          </div>
+              <div>
+                <h3 className="font-display text-[17px] font-semibold mb-1">
+                  {localized(exp.title)}
+                </h3>
+                <div className="font-mono text-xs text-mist-faint mb-2.5">
+                  {t(`experience.role_prefix.${exp.structureType}`)} · {exp.company}
+                </div>
+                <p className="text-sm text-mist-dim max-w-xl">{localized(exp.summary)}</p>
+                <span className="inline-flex items-center gap-1.5 mt-3.5 text-sm font-semibold text-accent">
+                  {t("experience.detail.view_details")}
+                  <ArrowRight
+                    size={15}
+                    aria-hidden="true"
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
+                </span>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 };

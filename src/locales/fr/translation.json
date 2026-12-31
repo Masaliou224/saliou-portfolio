@@ -73,19 +73,29 @@
       "company": "Entreprise",
       "org": "Organisme"
     },
-    "items": {
-      "siga_title": "Junior Developer & System Engineer",
-      "siga_text": "Conception et maintenance de la plateforme olosuite.com",
-      "peautau_title": "Mission freelance",
-      "peautau_text": "Conception et maintenance d'une plateforme interne de gestion de la production",
-      "itcs_title": "Software Engineer",
-      "itcs_text": "Conception et maintenance d'applications web internes, automatisation de processus métier et support technique aux équipes",
-      "simplon_title": "Formateur en développement web",
-      "simplon_text": "Formation de nouveaux apprenants aux fondamentaux du développement web et mobile (HTML, CSS, JavaScript, React)",
-      "ansuten_title": "Formateur en développement web",
-      "ansuten_text": "Formation des apprenants aux fondamentaux du développement backend"
-    },
-    "present": "Présent"
+    "detail": {
+      "view_details": "Voir les détails",
+      "back": "Toutes les expériences",
+      "previous": "Expérience précédente",
+      "next": "Expérience suivante",
+      "nav_label": "Autres expériences",
+      "structure": "Structure",
+      "period": "Période",
+      "location": "Lieu",
+      "contract": "Type de contrat",
+      "context": "Contexte",
+      "missions": "Mon rôle",
+      "challenge_solution": "Défi et solution",
+      "challenge": "Défi",
+      "solution": "Solution",
+      "program": "Programme et pédagogie",
+      "results": "Résultats",
+      "technologies": "Technologies utilisées",
+      "preview": "Aperçu",
+      "visit": "Voir le site",
+      "preview_alt": "Aperçu du site {{site}}",
+      "learnings": "Ce que j'ai appris"
+    }
   },
   "projects": {
     "eyebrow": "04 — Réalisations",

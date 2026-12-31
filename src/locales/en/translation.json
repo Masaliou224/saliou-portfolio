@@ -73,19 +73,29 @@
       "company": "Company",
       "org": "Organization"
     },
-    "items": {
-      "siga_title": "Junior Developer & System Engineer",
-      "siga_text": "Designing and maintaining the olosuite.com platform",
-      "peautau_title": "Freelance Mission",
-      "peautau_text": "Designing and maintaining an internal production management platform",
-      "itcs_title": "Software Engineer",
-      "itcs_text": "Designing and maintaining internal web applications, automating business processes, and providing technical support to teams",
-      "simplon_title": "Web Development Trainer",
-      "simplon_text": "Training new learners in web and mobile development fundamentals (HTML, CSS, JavaScript, React)",
-      "ansuten_title": "Web Development Trainer",
-      "ansuten_text": "Training learners in backend development fundamentals"
-    },
-    "present": "Present"
+    "detail": {
+      "view_details": "View details",
+      "back": "All experience",
+      "previous": "Previous experience",
+      "next": "Next experience",
+      "nav_label": "Other experience",
+      "structure": "Organization",
+      "period": "Period",
+      "location": "Location",
+      "contract": "Contract type",
+      "context": "Context",
+      "missions": "My role",
+      "challenge_solution": "Challenge and solution",
+      "challenge": "Challenge",
+      "solution": "Solution",
+      "program": "Program and teaching approach",
+      "results": "Results",
+      "technologies": "Technologies used",
+      "preview": "Preview",
+      "visit": "Visit the website",
+      "preview_alt": "Preview of the {{site}} website",
+      "learnings": "What I learned"
+    }
   },
   "projects": {
     "eyebrow": "04 — Work",

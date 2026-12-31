@@ -1,17 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-
-// année, type de structure et nom propre restent identiques dans les 2 langues
-const experiences = [
-  { key: "siga", year: "2026", ongoing: true, roleType: "company", company: "SIGA" },
-  { key: "peautau", year: "2026", roleType: "company", company: "Peautau Béton Sénégal" },
-  { key: "itcs", year: "2025 — 2026", roleType: "company", company: "ITCS Group" },
-  { key: "simplon", year: "2025", roleType: "company", company: "Simplon Guinée" },
-  { key: "ansuten", year: "2025", roleType: "org", company: "ANSUTEN" },
-];
+import { experiences } from "../data/experiences";
+import useLocalized from "../data/useLocalized";
 
 const Experience = () => {
   const { t } = useTranslation();
+  const localized = useLocalized();
 
   return (
     <section id="experience" className="py-16 px-6 md:px-12 lg:px-[72px] border-b border-line-soft scroll-mt-[52px]">
@@ -28,24 +22,23 @@ const Experience = () => {
       <div className="flex flex-col">
         {experiences.map((exp, i) => (
           <div
-            key={exp.key}
+            key={exp.slug}
             className={`grid grid-cols-1 sm:grid-cols-[90px_1fr] gap-5 py-6 ${
               i !== 0 ? "border-t border-line-soft" : ""
             }`}
           >
             <div className="font-mono text-[13px] text-accent pt-0.5">
-              {exp.year}
-              {exp.ongoing && ` — ${t("experience.present")}`}
+              {localized(exp.period)}
             </div>
             <div>
               <h3 className="font-display text-[17px] font-semibold mb-1">
-                {t(`experience.items.${exp.key}_title`)}
+                {localized(exp.title)}
               </h3>
               <div className="font-mono text-xs text-mist-faint mb-2.5">
-                {t(`experience.role_prefix.${exp.roleType}`)} · {exp.company}
+                {t(`experience.role_prefix.${exp.structureType}`)} · {exp.company}
               </div>
               <p className="text-sm text-mist-dim max-w-xl">
-                {t(`experience.items.${exp.key}_text`)}
+                {localized(exp.summary)}
               </p>
             </div>
           </div>

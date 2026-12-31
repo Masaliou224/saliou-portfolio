@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useNavigationType, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { experiences, experiencePath } from "../data/experiences";
-import useLocalized from "../data/useLocalized";
+import useLocalized from "../hooks/useLocalized";
+import useScrollTopOnLink from "../hooks/useScrollTopOnLink";
 
 const FOCUS_RING =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
@@ -93,7 +94,6 @@ const NeighborLink = ({ experience, direction }) => {
 const Detail = ({ index }) => {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const navigationType = useNavigationType();
   const headingRef = useRef(null);
 
   const exp = experiences[index];
@@ -103,13 +103,7 @@ const Detail = ({ index }) => {
 
   const title = localized(exp.title);
 
-  // Arrivée par un lien : on repart du haut de la page. Avec Précédent/Suivant
-  // ou un rechargement (POP), le navigateur gère lui-même la position.
-  useEffect(() => {
-    if (navigationType === "POP") return;
-    window.scrollTo({ top: 0, behavior: "instant" });
-    headingRef.current.focus({ preventScroll: true });
-  }, [navigationType]);
+  useScrollTopOnLink(headingRef);
 
   useEffect(() => {
     const siteTitle = document.title;

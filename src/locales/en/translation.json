@@ -136,6 +136,7 @@
     "theme_to_dark": "Switch to dark theme",
     "theme_to_light": "Switch to light theme",
     "resize_sidebar": "Resize the sidebar (double-click to reset)",
-    "language": "Language"
+    "language": "Language",
+    "back_to_top": "Back to top"
   }
 }

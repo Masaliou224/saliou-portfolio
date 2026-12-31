@@ -4,6 +4,7 @@ import Sidebar from "../components/Sidebar";
 import MobileHeader from "../components/MobileHeader";
 import TopNav from "../components/TopNav";
 import MobileBottomNav from "../components/MobileBottomNav";
+import BackToTop from "../components/BackToTop";
 import Footer from "../components/Footer";
 import SidebarResizeHandle, { DEFAULT_WIDTH } from "../components/SidebarResizeHandle";
 import useScrollPosition from "../hooks/useScrollPosition";
@@ -30,6 +31,7 @@ const MainLayout = () => {
         <main className="flex-1">
           <Outlet />
         </main>
+        <BackToTop />
         <Footer />
         <MobileBottomNav />
       </div>

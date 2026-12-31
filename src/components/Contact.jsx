@@ -43,13 +43,13 @@ const Contact = () => {
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-10">
         <div className="flex flex-col gap-5">
           <a
-            href="mailto:mamadousaliou.diallo.963434@gmail.com"
+            href="mailto:bi.massaliou@gmail.com"
             className="flex items-center gap-3.5 hover:text-accent transition-colors"
           >
             <span className="w-9 h-9 rounded-lg bg-surface2 border border-line flex items-center justify-center text-accent flex-shrink-0">
               <Mail size={16} />
             </span>
-            <span className="text-sm min-w-0 break-all">mamadousaliou.diallo.963434@gmail.com</span>
+            <span className="text-sm min-w-0 break-all">bi.massaliou@gmail.com</span>
           </a>
           <a
             href="https://www.linkedin.com/in/masaliou224/"

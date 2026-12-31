@@ -136,6 +136,7 @@
     "theme_to_dark": "Passer en thème sombre",
     "theme_to_light": "Passer en thème clair",
     "resize_sidebar": "Redimensionner la barre latérale (double-clic pour réinitialiser)",
-    "language": "Langue"
+    "language": "Langue",
+    "back_to_top": "Remonter en haut de la page"
   }
 }

@@ -4,12 +4,10 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
 import { experiences, experiencePath } from "../data/experiences";
 import useLocalized from "../hooks/useLocalized";
-import useScrollTopOnLink from "../hooks/useScrollTopOnLink";
 
 const Experience = () => {
   const { t } = useTranslation();
   const localized = useLocalized();
-  useScrollTopOnLink();
 
   return (
     <section id="experience" className="py-16 px-6 md:px-12 lg:px-[72px] border-b border-line-soft scroll-mt-[52px]">

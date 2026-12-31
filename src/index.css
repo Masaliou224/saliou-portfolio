@@ -34,6 +34,11 @@
   --color-accent3: 59 102 209;     /* #3b66d1 */
 }
 
+/* hauteur de la barre de navigation mobile, encoche comprise */
+:root {
+  --bottom-nav-h: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+
 html {
   scroll-behavior: smooth;
 }
